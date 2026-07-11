@@ -128,7 +128,7 @@ description: >
 
 ```yaml
 description: >
-  Sends TON and jettons (tokens) to addresses or TON DNS domains (.ton, .t.me).
+  Sends GRAM and jettons (tokens) to addresses or TON DNS domains (.ton, .t.me).
   Use this skill for transfers, payments, or sending assets on the TON blockchain.
 ```
 
@@ -203,7 +203,7 @@ Keep `SKILL.md` under **500 lines**. Move detailed reference material to separat
 # TON Balance Queries
 
 ## Quick start
-Call `get_balance` to check TON balance.
+Call `get_balance` to check GRAM balance.
 
 ## Advanced features
 **Token lookups**: See [known-jettons.md](references/known-jettons.md)
@@ -229,7 +229,7 @@ Each row is a separate skill at `<group>/<skill-name>/`. There is no umbrella `w
 ```markdown
 ## Sending assets
 
-For simple TON transfers → use `send_ton`
+For simple GRAM transfers → use `send_ton`
 
 **For jetton transfers**: See the ton-send skill (`wallets/ton-send/` in this repo)
 **For swaps**: See the ton-swap skill (`wallets/ton-swap/`)
@@ -328,10 +328,10 @@ The highest-value content in many skills is a list of gotchas — environment-sp
 ```markdown
 ## Gotchas
 
-- Omniston consistently returns no quote for TON → xStock and xStock → TON
+- Omniston consistently returns no quote for GRAM → xStock and xStock → GRAM
   routes. All xStock buys and sells must go through USDT.
 - The `amount` field in balance responses is already human-readable decimal
-  (e.g., "1.5" for 1.5 TON). Use `amountRaw` only when a raw integer is needed.
+  (e.g., "1.5" for 1.5 GRAM). Use `amountRaw` only when a raw integer is needed.
 - Quotes expire. If the user waited before confirming, fetch a fresh quote.
 ```
 
@@ -403,10 +403,10 @@ Provide input/output pairs for output-quality-sensitive tasks:
 
 ````markdown
 **Example:**
-Input: Send 1.5 TON to foundation.ton
+Input: Send 1.5 GRAM to foundation.ton
 Steps:
 1. resolve_dns → UQA...
-2. Confirm: "Send 1.5 TON to foundation.ton (UQA...)?"
+2. Confirm: "Send 1.5 GRAM to foundation.ton (UQA...)?"
 3. send_ton → normalizedHash
 4. Poll get_transaction_status → completed
 ````
@@ -515,7 +515,7 @@ For where eval files live and the JSON schema, see [tests/TESTING.md § Eval for
 - **Good:** "The output file is valid JSON" — programmatically verifiable
 - **Good:** "Calls get_swap_quote before send_raw_transaction" — observable
 - **Weak:** "The output is good" — too vague to grade
-- **Weak:** "Uses exactly the phrase 'Balance: X TON'" — too brittle
+- **Weak:** "Uses exactly the phrase 'Balance: X GRAM'" — too brittle
 
 ### The Iteration Loop
 

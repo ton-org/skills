@@ -1,6 +1,6 @@
 ---
 name: ton-balance
-description: Use this skill when checking TON wallet balances, token holdings, or transaction history. It retrieves how much TON or jettons a wallet holds, lists tokens, looks up token details, checks transaction history, and verifies transaction status. Also use when the user asks about their funds, portfolio, or recent activity on TON.
+description: Use this skill when checking TON wallet balances, token holdings, or transaction history. It retrieves how much GRAM or jettons a wallet holds, lists tokens, looks up token details, checks transaction history, and verifies transaction status. Also use when the user asks about their funds, portfolio, or recent activity on TON.
 user-invocable: true
 disable-model-invocation: false
 ---
@@ -28,7 +28,7 @@ Read-only queries for wallet balances, token holdings, and transaction history o
 
 ### Check Balance
 1. Call `get_wallet` for address and network info
-2. Call `get_balance` for TON balance
+2. Call `get_balance` for GRAM balance
 3. Call `get_jettons` for all token holdings
 
 ### Check Specific Token
@@ -45,4 +45,4 @@ Read-only queries for wallet balances, token holdings, and transaction history o
 
 - All tools are read-only — no confirmation needed
 - In registry mode, pass `walletSelector` to query a specific wallet instead of the active one
-- All balance responses include both `amountRaw` (raw integer string) and `amount` (human-readable decimal string, e.g. `"1.5"` for 1.5 TON). Use `amount` for display; use `amountRaw` only when a raw integer is required.
+- All balance responses include both `amountRaw` (raw integer string) and `amount` (human-readable decimal string, e.g. `"1.5"` for 1.5 GRAM). Use `amount` for display; use `amountRaw` only when a raw integer is required.

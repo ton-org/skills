@@ -125,7 +125,7 @@ Without `MNEMONIC` or `PRIVATE_KEY`, the CLI uses the local config registry at `
 # Check wallet address and network
 npx @ton/mcp@alpha get_wallet
 
-# Check TON balance
+# Check GRAM balance
 npx @ton/mcp@alpha get_balance
 
 # List all tokens
@@ -146,7 +146,7 @@ npx @ton/mcp@alpha get_balance --walletSelector "my-hot-wallet"
 # In registry mode: list all registered wallets
 npx @ton/mcp@alpha list_wallets
 
-# Send TON (always confirm with user first)
+# Send GRAM (always confirm with user first)
 npx @ton/mcp@alpha send_ton --toAddress UQA... --amount 0.5 --comment "payment"
 
 # Swap quote

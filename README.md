@@ -25,12 +25,12 @@ The **`tests/`** folder at the repo root is not an installable skill; it holds t
 
 | Skill | Description |
 | ----- | ----------- |
-| [wallets/ton-balance](wallets/ton-balance/) | TON and jetton balances, token lists, transaction history, transaction status |
+| [wallets/ton-balance](wallets/ton-balance/) | GRAM and jetton balances, token lists, transaction history, transaction status |
 | [wallets/ton-cli](wallets/ton-cli/) | Run TON MCP tools from the CLI via `npx @ton/mcp@alpha …` |
 | [wallets/ton-create-wallet](wallets/ton-create-wallet/) | Create and deploy a TON agentic wallet (operator keys, on-chain deploy) |
 | [wallets/ton-manage-wallets](wallets/ton-manage-wallets/) | Multiple wallets, import, switch accounts, rotate operator keys |
 | [wallets/ton-nfts](wallets/ton-nfts/) | List, inspect, and transfer NFTs on TON |
-| [wallets/ton-send](wallets/ton-send/) | Send TON and jettons to addresses or TON DNS (`.ton`, `.t.me`) |
+| [wallets/ton-send](wallets/ton-send/) | Send GRAM and jettons to addresses or TON DNS (`.ton`, `.t.me`) |
 | [wallets/ton-swap](wallets/ton-swap/) | Swap and trade jettons on TON DEX (e.g. Omniston) |
 | [wallets/ton-xstocks](wallets/ton-xstocks/) | Buy and sell Backed xStocks (tokenized equities) on TON |
 
