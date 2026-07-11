@@ -1,13 +1,13 @@
 ---
 name: ton-send
-description: Use this skill when sending TON or jettons (tokens) to an address or TON DNS domain. It transfers TON, jettons, or other assets to any wallet address, .ton domain, or .t.me domain. Also use when the user wants to pay someone, send funds, transfer tokens, or move assets on the TON blockchain.
+description: Use this skill when sending GRAM or jettons (tokens) to an address or TON DNS domain. It transfers GRAM, jettons, or other assets to any wallet address, .ton domain, or .t.me domain. Also use when the user wants to pay someone, send funds, transfer tokens, or move assets on the TON blockchain.
 user-invocable: true
 disable-model-invocation: false
 ---
 
-# Send TON & Tokens
+# Send GRAM & Tokens
 
-Transfer TON or jettons to any address. Supports TON DNS resolution for `.ton` and `.t.me` domains.
+Transfer GRAM or jettons to any address. Supports TON DNS resolution for `.ton` and `.t.me` domains.
 
 ## MCP Tools
 
@@ -21,7 +21,7 @@ Transfer TON or jettons to any address. Supports TON DNS resolution for `.ton` a
 
 ## Workflows
 
-### Send TON
+### Send GRAM
 1. If the user provides a DNS name (e.g., `foundation.ton`, `user.t.me`) instead of a raw address, call `resolve_dns` first
 2. Ask one short yes/no confirmation that restates the amount and recipient
 3. Call `send_ton` with address and amount
@@ -36,8 +36,8 @@ Transfer TON or jettons to any address. Supports TON DNS resolution for `.ton` a
 
 ## Notes
 
-- Amounts are human-readable (e.g., `"1.5"` = 1.5 TON, `"100"` = 100 tokens)
-- Use `emulate_transaction` to dry-run any transaction before sending — it returns expected balance changes (TON and jetton), fees, and high-level actions so you can verify the outcome
+- Amounts are human-readable (e.g., `"1.5"` = 1.5 GRAM, `"100"` = 100 tokens)
+- Use `emulate_transaction` to dry-run any transaction before sending — it returns expected balance changes (GRAM and jetton), fees, and high-level actions so you can verify the outcome
 - Always confirm with the user before executing a transfer; prefer the host client's structured confirmation UI when available, otherwise accept natural-language yes/no and do not require a fixed confirmation phrase
 - After sending, poll `get_transaction_status` by default. User can specify whether to check status.
 - If no wallet is configured, use the `ton-create-wallet` skill first
