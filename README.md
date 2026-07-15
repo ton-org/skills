@@ -40,6 +40,12 @@ The **`tests/`** folder at the repo root is not an installable skill; it holds t
 | ----- | ----------- |
 | [docs/ton-docs](docs/ton-docs/) | Official TON documentation, TEPs, and SDK topics via the [TON Docs MCP](https://docs.ton.org/mcp) server |
 
+### `names/` — collectible username valuation
+
+| Skill | Description |
+| ----- | ----------- |
+| [names/ton-usernames](names/ton-usernames/) | Score a Telegram username 0–100 (namability), estimate fair price in GRAM, fetch a positioning thesis, compare candidates, and run pre-purchase checks against Fragment asks — via the free [NameCatcher](https://t.me/NameCatcherBot) public API (no key) |
+
 ## Installation
 
 ### Skills CLI

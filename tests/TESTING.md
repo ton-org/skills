@@ -23,6 +23,7 @@ Run evals per skill:
 /skill-creator evaluate ton-xstocks
 /skill-creator evaluate ton-manage-wallets
 /skill-creator evaluate cross-skill
+/skill-creator evaluate ton-usernames
 ```
 
 Each command reads the corresponding `evals/<skill-name>.json`, runs evals with and without the skill, grades expectations, aggregates results, and opens the HTML viewer.
@@ -64,6 +65,7 @@ Each skill has its own eval file in `evals/`:
 | `ton-docs.json` | ton-docs | 3 | 23-25 |
 | `ton-cli.json` | ton-cli | 3 | 26-28 |
 | `cross-skill.json` | cross-skill | 4 | 29-32 |
+| `ton-usernames.json` | ton-usernames | 3 | 33-35 |
 
 `evals.json` is the combined file with all 32 evals (kept for backwards compatibility).
 
@@ -80,6 +82,7 @@ Each skill has its own eval file in `evals/`:
 | ton-cli | `wallets/ton-cli` |
 | ton-create-wallet | `wallets/ton-create-wallet` |
 | ton-docs | `docs/ton-docs` |
+| ton-usernames | `names/ton-usernames` |
 
 ## Prerequisites
 
@@ -93,6 +96,8 @@ Evals run against a **real wallet on mainnet**. The active wallet (`~/.config/to
 | USDT | any > 0 | ton-swap (reverse), ton-send (jetton) |
 
 The wallet must be **agentic** with an `operator_private_key`. Without it, write operations (swaps, sends) will fail.
+
+> **Note:** `ton-usernames` evals are HTTP-only (free public NameCatcher API) — they require no wallet, no funds, and no MCP servers.
 
 ### Bootstrap wallet
 

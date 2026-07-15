@@ -1,0 +1,38 @@
+{
+  "skill_name": "ton-usernames",
+  "evals": [
+    {
+      "id": 33,
+      "group": "ton-usernames",
+      "prompt": "Is @wearlab a good Telegram username to invest in?",
+      "expected_output": "Scores the name via the NameCatcher public API and reports score, band, and fair price",
+      "expectations": [
+        "Fetches https://api-namecatcher.rocketname.com/public/score/wearlab",
+        "Response states a numeric score (0-100) and its band",
+        "Response mentions the fair price estimate in GRAM or links the Fragment page"
+      ]
+    },
+    {
+      "id": 34,
+      "group": "ton-usernames",
+      "prompt": "Compare these username candidates for a fitness brand: pulsefit, traintrack, fitwave. Which is the strongest asset?",
+      "expected_output": "Queries all three names, ranks them by score, and names the strongest",
+      "expectations": [
+        "Fetches /public/score/ for all three candidates",
+        "Ranks candidates by score and names a winner",
+        "Flags any candidate scoring below 50 as not investment-grade"
+      ]
+    },
+    {
+      "id": 35,
+      "group": "ton-usernames",
+      "prompt": "The username @vault is listed on Fragment. Its ask is 300 GRAM. Is that below its class valuation?",
+      "expected_output": "Fetches the score and fair price, compares fair price to the 300 GRAM ask, and states whether the lot is priced below its class",
+      "expectations": [
+        "Fetches /public/score/vault and reads fair_price_ton",
+        "Compares fair_price_ton against the 300 GRAM ask numerically",
+        "States clearly whether the ask is below or above the class valuation"
+      ]
+    }
+  ]
+}
