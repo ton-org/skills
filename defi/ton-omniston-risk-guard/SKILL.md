@@ -9,12 +9,12 @@ license: MIT
 compatibility: Requires Node.js >= 20 and the ton-omniston-ai-guard MCP server (npx -y github:xgbtxy/ton-omniston-ai-guard)
 metadata:
   author: xgbtxy
-  version: "0.1.0"
+  version: "1.1.1"
 ---
 
 # TON Omniston Risk Guard
 
-Run deterministic pre-signature risk checks on TON Jettons, STON.fi liquidity pools, and `@ston-fi/omniston-sdk` RFQ quotes before calling `send_raw_transaction` (see the `ton-swap` skill).
+Run deterministic pre-signature risk checks on TON Jettons, STON.fi liquidity pools, `@ston-fi/omniston-sdk` RFQ quotes, and STON.fi vs. swap.coffee cross-aggregator routes before calling `send_raw_transaction` (see the `ton-swap` skill).
 
 ## MCP Server Setup
 
@@ -39,8 +39,9 @@ Add to your MCP client configuration:
 | ---- | --------------- | --------------- | ------- |
 | `ton_jetton_risk_audit` | `token` (symbol or `EQ...` master address) | — | Checks `mintable` flag, active admin authority, blacklist/deprecation flags, and DEX vs. oracle price divergence |
 | `stonfi_pool_depth_scan` | — | `token`, `tradeUsd`, `sortBy`, `limit` | Scans STON.fi pools by token or ranks top pools by TVL, 24h volume, or constant-product price impact (bps) |
-| `omniston_quote_guard` | `quote` (`@ston-fi/omniston-sdk` RFQ Quote object) | `slippageBps` | Returns a deterministic `SAFE` / `WARN` / `BLOCK` verdict, `allowSignature` boolean, reasons, and SHA-256 audit receipt |
+| `omniston_quote_guard` | `quote` (`@ston-fi/omniston-sdk` RFQ Quote object) | `slippageBps` | Returns a deterministic `SAFE` / `WARN` / `BLOCK` verdict, `allowSignature` boolean, reasons, and canonical SHA-256 audit receipt |
 | `ton_swap_redline_check` | `offerToken`, `askToken`, `amountUsd` | `slippageBps` | End-to-end pre-swap check combining both Jetton audits and STON.fi pool depth |
+| `compare_ton_aggregators` | `offerToken`, `askToken`, `amountIn` | `slippageBps` | Cross-compares STON.fi Omniston vs. `swap.coffee /v1/route` + TokensDB v3 (multi-hop fulfillment, intermediate-hop blacklists, price impact & spread delta) with deterministic `ALLOW` / `CAUTION` / `BLOCK` verdict and SHA-256 receipt |
 
 ## When to Use
 
@@ -59,7 +60,8 @@ Add to your MCP client configuration:
    - `SAFE` (`allowSignature: true`) — proceed to `emulate_transaction` and user confirmation in `ton-swap`.
    - `WARN` (`allowSignature: true`) — surface the warning reasons explicitly to the user before requesting confirmation.
    - `BLOCK` (`allowSignature: false`) — **do not sign or broadcast**; report the exact blocking reasons and SHA-256 receipt hash to the user.
-4. For large orders, call `stonfi_pool_depth_scan` with `token` and `tradeUsd` to check whether splitting the trade reduces constant-product price impact.
+4. For cross-aggregator verification, call `compare_ton_aggregators` to cross-check STON.fi vs. `swap.coffee /v1/route` + TokensDB v3 (catching multi-hop intermediate blacklisted Jettons, extreme price impact, or abnormal cross-aggregator spread).
+5. For large orders, call `stonfi_pool_depth_scan` with `token` and `tradeUsd` to check whether splitting the trade reduces constant-product price impact.
 
 ## Guardrail Thresholds
 

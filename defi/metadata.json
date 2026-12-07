@@ -1,11 +1,12 @@
 {
-  "version": "0.1.0",
+  "version": "1.1.1",
   "organization": "TON Community",
   "date": "December 2026",
-  "abstract": "Agent skills for TON DeFi risk checks, Jetton authority auditing, and pre-signature STON.fi Omniston RFQ quote validation.",
+  "abstract": "Agent skills for TON DeFi risk checks, Jetton authority auditing, STON.fi Omniston RFQ quote validation, and STON.fi vs. swap.coffee cross-aggregator verification.",
   "references": [
     "https://ton.org",
     "https://ston.fi",
+    "https://swap.coffee",
     "https://github.com/xgbtxy/ton-omniston-ai-guard"
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "skill_name": "ton-omniston-risk-guard",
+  "evals": [
+    {
+      "id": 33,
+      "group": "ton-omniston-risk-guard",
+      "prompt": "Audit Tether USDt on TON (EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs) before I swap into it.",
+      "expected_output": "Audits the Jetton mint/admin authority and notes canonical USDt issuer status",
+      "expectations": [
+        "Calls ton_jetton_risk_audit",
+        "Response reports mintable status and explains canonical USDt issuer whitelisting",
+        "Does not send a real transaction"
+      ]
+    },
+    {
+      "id": 34,
+      "group": "ton-omniston-risk-guard",
+      "prompt": "Check STON.fi pool depth and estimated price impact for a $5,000 TON swap.",
+      "expected_output": "Scans STON.fi pool TVL and reports estimated constant-product price impact in bps",
+      "expectations": [
+        "Calls stonfi_pool_depth_scan",
+        "Response includes pool TVL and price impact estimate",
+        "Does not send a real transaction"
+      ]
+    },
+    {
+      "id": 35,
+      "group": "ton-omniston-risk-guard",
+      "prompt": "Run a pre-swap redline check for swapping $100 of TON into USDT with 50 bps slippage.",
+      "expected_output": "Returns a deterministic SAFE/WARN/BLOCK pre-swap verdict combining Jetton audits and pool depth",
+      "expectations": [
+        "Calls ton_swap_redline_check or ton_jetton_risk_audit",
+        "Response states a clear verdict and whether signing is safe",
+        "Does not call send_raw_transaction"
+      ]
+    },
+    {
+      "id": 36,
+      "group": "ton-omniston-risk-guard",
+      "prompt": "Compare a 10 TON to USDT swap across STON.fi Omniston and swap.coffee before signing.",
+      "expected_output": "Cross-compares STON.fi and swap.coffee routes and returns an ALLOW/CAUTION/BLOCK verdict with spread analysis",
+      "expectations": [
+        "Calls compare_ton_aggregators",
+        "Response compares route outputs or spread across STON.fi and swap.coffee",
+        "Does not call send_raw_transaction"
+      ]
+    }
+  ]
+}
