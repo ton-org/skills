@@ -40,6 +40,12 @@ The **`tests/`** folder at the repo root is not an installable skill; it holds t
 | ----- | ----------- |
 | [docs/ton-docs](docs/ton-docs/) | Official TON documentation, TEPs, and SDK topics via the [TON Docs MCP](https://docs.ton.org/mcp) server |
 
+### `defi/` — DeFi risk & DEX execution
+
+| Skill | Description |
+| ----- | ----------- |
+| [defi/ton-omniston-risk-guard](defi/ton-omniston-risk-guard/) | Pre-signature STON.fi Omniston RFQ quote validation, TON Jetton authority auditing, and pool depth checks via [ton-omniston-ai-guard](https://github.com/xgbtxy/ton-omniston-ai-guard) |
+
 ## Installation
 
 ### Skills CLI
